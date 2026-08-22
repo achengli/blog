@@ -43,7 +43,7 @@ export default defineConfig({
       remarkPlugins: [
         remarkMath,
         remarkToc,
-        [remarkCollapse, { test: "Table of contents" }],
+        [remarkCollapse, { test: /^(Table of contents|Índice|Indice|Tabla de contenidos|Contenido|Contenidos)$/i  }],
       ],
       rehypePlugins: [
           rehypeKatex,

@@ -50,7 +50,8 @@
     }
 
     img {
-      @apply border-border mx-auto border;
+      /*@apply border-border mx-auto border; */
+      @apply border-none mx-auto
     }
 
     img[role="button"] {
