@@ -8,7 +8,8 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  /*--font-app: var(--font-google-sans-code);*/
+  --font-app: var(--font-mplus);
 }
 
 /* Light theme values */
@@ -28,14 +29,15 @@
 
 /* Dark theme values */
 [data-theme="dark"] {
-  --background: #0a0908;
+  --background: #110b07;
   --foreground: #fdfdfd;
   --title: #f25c54;
   --accent: #ffb37a;
+  --accent-border: #251d15;
   --accent-foreground: #ffffff;
   --muted: #343f60;
   --muted-foreground: #afb9ca;
-  --border: var(--accent);
+  --border: var(--accent-border);
   --highlight-bg: color-mix(in srgb, var(--accent) 16%, var(--background));
   --highlight-border: color-mix(in srgb, var(--accent) 35%, transparent);
 }

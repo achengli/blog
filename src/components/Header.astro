@@ -1,6 +1,5 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconUnderline from "@/assets/icons/IconUnderline.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
@@ -45,19 +44,19 @@ const isActive = (path: string) => {
 <header
   class="border-border/80 bg-background/85 supports-[backdrop-filter]:bg-background/65 sticky top-0 z-40 w-full pt-[env(safe-area-inset-top,0px)] backdrop-blur-sm backdrop-saturate-150"
 >
-  <div class="app-layout flex flex-col items-center justify-between sm:flex-row">
+  <div class="nav-layout flex flex-col items-center justify-between sm:flex-row">
     <div
-      class="border-border relative flex w-full items-baseline justify-between py-4 sm:items-center sm:py-6"
+      class="border-border relative flex w-full items-baseline justify-between py-4 sm:h-12 sm:items-stretch sm:py-0"
     >
       <a
         href={getRelativeLocaleUrl(locale, "")}
-        class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+        class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:flex sm:items-center sm:py-0 sm:text-lg sm:leading-none"
       >
         {site.title}
       </a>
       <nav
         id="nav-menu"
-        class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"
+        class="flex w-full flex-col items-center sm:ms-2 sm:h-full sm:flex-row sm:justify-end sm:py-0"
       >
         <button
           id="menu-btn"
@@ -73,9 +72,9 @@ const isActive = (path: string) => {
         </button>
         <ul
           id="menu-items"
-          class="[&>li>a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&>li]:h-8 [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium sm:[&>li>a]:px-2 sm:[&>li>a]:py-1"
+          class="[&>li>a]:hover:text-accent mt-4 hidden w-full grid-cols-3 place-content-center gap-2 text-lg sm:mt-0 sm:flex sm:h-full sm:w-auto sm:items-stretch sm:gap-0 sm:text-base [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium sm:[&>li]:flex sm:[&>li>a]:flex sm:[&>li>a]:h-full sm:[&>li>a]:items-center sm:[&>li>a]:px-3 sm:[&>li>a]:py-0 [&>li>a.active-nav]:hover:text-accent-foreground"
         >
-          <li class="col-span-2">
+          <li class="col-span-3">
             <a
               href={getRelativeLocaleUrl(locale, "posts")}
               class:list={{ "active-nav": isActive("/posts") }}
@@ -83,7 +82,7 @@ const isActive = (path: string) => {
               {t.nav.posts}
             </a>
           </li>
-          <li class="col-span-2">
+          <li class="col-span-3">
             <a
               href={getRelativeLocaleUrl(locale, "tags")}
               class:list={{ "active-nav": isActive("/tags") }}
@@ -91,7 +90,7 @@ const isActive = (path: string) => {
               {t.nav.tags}
             </a>
           </li>
-          <li class="col-span-2">
+          <li class="col-span-3">
             <a
               href={getRelativeLocaleUrl(locale, "about")}
               class:list={{ "active-nav": isActive("/about") }}
@@ -101,61 +100,52 @@ const isActive = (path: string) => {
           </li>
           {
             features.showArchives && (
-              <li class="col-span-2">
+              <li class="col-span-1 flex items-center justify-center sm:items-stretch">
                 <LinkButton
                   href={getRelativeLocaleUrl(locale, "archives")}
                   class:list={[
-                    "focus-outline flex size-full justify-center p-3 sm:relative sm:size-8 sm:p-0",
+                    "focus-outline relative flex size-8 items-center justify-center sm:h-full sm:w-10 sm:size-auto",
                     { "active-nav": isActive("/archives") },
                   ]}
                   title={t.nav.archives}
                   aria-label={t.nav.archives}
                 >
-                  <IconArchive class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" />
-                  <span class="sm:sr-only">{t.nav.archives}</span>
-                  {isActive("/archives") && (
-                    <IconUnderline
-                      aria-hidden="true"
-                      class="scale-125 max-sm:hidden sm:absolute sm:bottom-0 sm:w-6"
-                    />
-                  )}
+                  <IconArchive class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2 sm:size-5" />
+                  <span class="sr-only">{t.nav.archives}</span>
                 </LinkButton>
               </li>
             )
           }
           {
             features.search !== false && (
-              <li class="col-span-1 flex items-center justify-center">
+              <li class="col-span-1 flex items-center justify-center sm:items-stretch">
                 <LinkButton
                   href={getRelativeLocaleUrl(locale, "search")}
-                  class:list={["focus-outline relative size-8"]}
+                  class:list={[
+                    "focus-outline relative flex size-8 items-center justify-center sm:h-full sm:w-10 sm:size-auto",
+                    { "active-nav": isActive("/search") },
+                  ]}
                   title={t.nav.search}
                   aria-label={t.nav.search}
                 >
-                  <IconSearch class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" />
+                  <IconSearch class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2 sm:size-5" />
                   <span class="sr-only">{t.nav.search}</span>
-                  {isActive("/search") && (
-                    <IconUnderline
-                      aria-hidden="true"
-                      class="absolute bottom-0 w-6 scale-125 max-sm:inset-s-2"
-                    />
-                  )}
                 </LinkButton>
               </li>
             )
           }
           {
             features.lightAndDarkMode && (
-              <li class="col-span-1 flex items-center justify-center">
+              <li class="col-span-1 flex items-center justify-center sm:items-stretch">
                 <button
                   id="theme-btn"
-                  class="focus-outline hover:[&>svg]:stroke-accent relative size-12 p-4 sm:size-8"
+                  class="focus-outline hover:[&>svg]:stroke-accent relative flex size-8 items-center justify-center sm:h-full sm:w-10 sm:size-auto sm:p-0"
                   title={t.a11y.toggleTheme}
                   aria-label="auto"
                   aria-live="polite"
                 >
-                  <IconMoon class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                  <IconSunHigh class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+                  <IconMoon class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2 scale-100 rotate-0 transition-all sm:size-5 dark:scale-0 dark:-rotate-90" />
+                  <IconSunHigh class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2 scale-0 rotate-90 transition-all sm:size-5 dark:scale-100 dark:rotate-0" />
                 </button>
               </li>
             )
@@ -181,20 +171,73 @@ const isActive = (path: string) => {
     const openLabel = menuBtn.dataset.labelOpen ?? "Open menu";
     const closeLabel = menuBtn.dataset.labelClose ?? "Close menu";
 
+    const isOpen = () => menuBtn.getAttribute("aria-expanded") === "true";
+
+    const setOpen = (open: boolean) => {
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? closeLabel : openLabel);
+      menuItems.classList.toggle("hidden", !open);
+      menuItems.classList.toggle("grid", open);
+      menuIcon.classList.toggle("hidden", open);
+      closeIcon.classList.toggle("hidden", !open);
+    };
+
     menuBtn.addEventListener("click", () => {
-      const openMenu = menuBtn.getAttribute("aria-expanded") === "true";
-
-      menuBtn.setAttribute("aria-expanded", openMenu ? "false" : "true");
-      menuBtn.setAttribute("aria-label", openMenu ? openLabel : closeLabel);
-
-      menuItems.classList.toggle("hidden");
-      menuItems.classList.toggle("grid");
-      menuIcon.classList.toggle("hidden");
-      closeIcon.classList.toggle("hidden");
+      setOpen(!isOpen());
     });
   }
 
-  toggleNav();
+  function bindMenuOutsideClose() {
+    if (document.documentElement.dataset.navOutsideBound === "true") return;
+    document.documentElement.dataset.navOutsideBound = "true";
 
-  document.addEventListener("astro:after-swap", toggleNav);
+    const closeIfOpen = () => {
+      const menuBtn = document.querySelector<HTMLButtonElement>("#menu-btn");
+      const menuItems = document.querySelector<HTMLUListElement>("#menu-items");
+      const menuIcon = document.querySelector("#menu-icon");
+      const closeIcon = document.querySelector("#close-icon");
+
+      if (!menuBtn || !menuItems || !menuIcon || !closeIcon) return;
+      if (menuBtn.getAttribute("aria-expanded") !== "true") return;
+
+      const openLabel = menuBtn.dataset.labelOpen ?? "Open menu";
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", openLabel);
+      menuItems.classList.add("hidden");
+      menuItems.classList.remove("grid");
+      menuIcon.classList.remove("hidden");
+      closeIcon.classList.add("hidden");
+    };
+
+    document.addEventListener(
+      "pointerdown",
+      event => {
+        const navMenu = document.querySelector("#nav-menu");
+        const menuBtn = document.querySelector("#menu-btn");
+        if (!navMenu || !menuBtn) return;
+        if (menuBtn.getAttribute("aria-expanded") !== "true") return;
+
+        const target = event.target;
+        if (!(target instanceof Node) || navMenu.contains(target)) return;
+        closeIfOpen();
+      },
+      true
+    );
+
+    document.addEventListener(
+      "scroll",
+      () => {
+        closeIfOpen();
+      },
+      { passive: true, capture: true }
+    );
+  }
+
+  toggleNav();
+  bindMenuOutsideClose();
+
+  document.addEventListener("astro:after-swap", () => {
+    toggleNav();
+    bindMenuOutsideClose();
+  });
 </script>

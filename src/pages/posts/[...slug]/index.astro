@@ -113,7 +113,7 @@ const ogImage = ogImageUrl
   >
     <h1
       style={{ viewTransitionName: toTransitionName(title) }}
-      class="text-accent inline-block text-2xl font-bold sm:text-3xl"
+      class="text-accent inline-block w-full text-center text-2xl font-bold sm:w-auto sm:text-start sm:text-3xl"
     >
       {title}
     </h1>
@@ -137,7 +137,7 @@ const ogImage = ogImageUrl
       class:list={[
         "mt-8 w-full",
         "app-prose max-w-app",
-        "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
+        "prose-pre:bg-background",
       ]}
     >
       <Content />

@@ -25,12 +25,20 @@
   @apply max-w-3xl;
 }
 
+@utility max-w-nav {
+  @apply max-w-4xl;
+}
+
 @utility app-layout {
   @apply max-w-app mx-auto w-full px-4;
 }
 
+@utility nav-layout {
+  @apply max-w-nav mx-auto w-full px-4;
+}
+
 @utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+  @apply bg-title text-accent-foreground no-underline;
 }
 
 :target {

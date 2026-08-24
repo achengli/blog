@@ -78,6 +78,14 @@ export default defineConfig({
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
     },
+    {
+      name: "M PLUS Rounded 1c",
+      cssVariable: "--font-mplus",
+      provider: fontProviders.google(),
+      fallbacks: ["sans-serif"],
+      weights: [300, 400, 500, 700],
+      styles: ["normal"],
+    },
   ],
   env: {
     schema: {
