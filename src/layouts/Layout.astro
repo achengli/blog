@@ -40,14 +40,22 @@ const rssHref = getRelativeLocaleUrl(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link
+      id="favicon"
       rel="icon"
-      type="image/svg+xml"
-      href={getAssetPath("favicon.svg")}
-      sizes="any"
+      type="image/png"
+      href={getAssetPath("favicon-light.png")}
+      data-light={getAssetPath("favicon-light.png")}
+      data-dark={getAssetPath("favicon-dark.png")}
+      sizes="32x32"
       transition:persist="favicon"
     />
-    <link rel="icon" href={getAssetPath("favicon.ico")} sizes="32x32" />
-    <link rel="apple-touch-icon" href={getAssetPath("apple-touch-icon.png")} />
+    <link
+      id="apple-touch-icon"
+      rel="apple-touch-icon"
+      href={getAssetPath("apple-touch-icon-light.png")}
+      data-light={getAssetPath("apple-touch-icon-light.png")}
+      data-dark={getAssetPath("apple-touch-icon-dark.png")}
+    />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 
@@ -125,6 +133,13 @@ const rssHref = getRelativeLocaleUrl(
         const root = document.firstElementChild;
         root?.setAttribute("data-theme", theme);
         root?.classList.toggle("dark", theme === "dark");
+        const variant = theme === "dark" ? "dark" : "light";
+        for (const id of ["favicon", "apple-touch-icon"]) {
+          const link = document.getElementById(id);
+          if (link?.dataset[variant]) {
+            link.href = link.dataset[variant];
+          }
+        }
         // Expose value so theme.ts can skip re-detection.
         window.__theme = { value: theme };
       })();

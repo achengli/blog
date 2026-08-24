@@ -1,7 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { Image } from "astro:assets";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import fishLight from "@/assets/images/fish_light.png";
+import fishDark from "@/assets/images/fish_dark.png";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -33,9 +36,27 @@ const homePath = getRelativeLocaleUrl(locale, "");
                 class="app-layout"
                 >
                 <section id="hero" class="border-border border-b pt-8 pb-6">
-                    <h1 class="my-4 color inline-block w-full text-center text-4xl font-bold sm:my-8 sm:text-start sm:text-5xl text-title">
-                        La pecera de Yassin
-                    </h1>
+                    <div class="my-4 flex w-full flex-col items-center gap-4 sm:my-8 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
+                        <h1 class="text-center text-4xl font-bold sm:text-start sm:text-5xl text-title">
+                            La pecera de Yassin
+                        </h1>
+                        <div class="inline-flex shrink-0 items-center justify-center rounded-full border-2 border-title p-px">
+                            <Image
+                                src={fishLight}
+                                alt=""
+                                class="h-16 w-auto object-contain dark:hidden sm:h-[5.33rem]"
+                                widths={[64, 128, 192, 256]}
+                                sizes="(max-width: 640px) 4rem, 5.33rem"
+                            />
+                            <Image
+                                src={fishDark}
+                                alt=""
+                                class="hidden h-16 w-auto object-contain dark:block sm:h-[5.33rem]"
+                                widths={[64, 128, 192, 256]}
+                                sizes="(max-width: 640px) 4rem, 5.33rem"
+                            />
+                        </div>
+                    </div>
 
             <p>
             Hola, este es mi blog personal donde publico contenido de tematica variada: filosofía, matemáticas, software y más.
