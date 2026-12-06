@@ -70,6 +70,28 @@ export default defineConfig({
   },
   fonts: [
     {
+      name: "Firge Nerd",
+      cssVariable: "--font-firge",
+      provider: fontProviders.local(),
+      fallbacks: ["monospace"],
+      options: {
+        variants: [
+          {
+            weight: 400,
+            style: "normal",
+            src: [
+              "./src/assets/fonts/FirgeNerd/FirgeNerdConsole-Regular.woff2",
+            ],
+          },
+          {
+            weight: 700,
+            style: "normal",
+            src: ["./src/assets/fonts/FirgeNerd/FirgeNerdConsole-Bold.woff2"],
+          },
+        ],
+      },
+    },
+    {
       name: "Google Sans Code",
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
@@ -77,14 +99,6 @@ export default defineConfig({
       weights: [300, 400, 500, 600, 700],
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
-    },
-    {
-      name: "M PLUS Rounded 1c",
-      cssVariable: "--font-mplus",
-      provider: fontProviders.google(),
-      fallbacks: ["sans-serif"],
-      weights: [300, 400, 500, 700],
-      styles: ["normal"],
     },
   ],
   env: {

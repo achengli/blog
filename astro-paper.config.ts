@@ -3,9 +3,9 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://yassinachengli.com",
-    title: "Yassin Achengli",
+    title: "Yass",
     description: "AstroPaper based web blog, modified to be a blog for my personal notes.",
-    author: "Yassin Achengli",
+    author: "Yass",
     profile: "https://yassinachengli.com",
     ogImage: "default-og.jpg",
     lang: "en",

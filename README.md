@@ -4,7 +4,7 @@ Blog personal de [Yassin Achengli](https://yassinachengli.com) — ingeniero de 
 
 🌐 [yassinachengli.com](https://yassinachengli.com) · ℹ️ [Sobre mí](https://yassinachengli.com/about/)
 
-![La pecera de Yassin](src/assets/images/blowfish.jpg)
+![La pecera de Yassin](src/assets/images/blowfish.png)
 
 ## Sobre mí
 

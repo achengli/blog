@@ -20,14 +20,11 @@ function persist(): void {
   reflect();
 }
 
-function updateFavicon(): void {
+function updateAppleTouchIcon(): void {
   const variant = themeValue === DARK ? "dark" : "light";
-
-  for (const id of ["favicon", "apple-touch-icon"]) {
-    const link = document.getElementById(id);
-    if (link instanceof HTMLLinkElement && link.dataset[variant]) {
-      link.href = link.dataset[variant];
-    }
+  const link = document.getElementById("apple-touch-icon");
+  if (link instanceof HTMLLinkElement && link.dataset[variant]) {
+    link.href = link.dataset[variant];
   }
 }
 
@@ -36,7 +33,7 @@ function reflect(): void {
   root?.setAttribute("data-theme", themeValue);
   root?.classList.toggle("dark", themeValue === DARK);
   document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
-  updateFavicon();
+  updateAppleTouchIcon();
 
   // Fill <meta name="theme-color"> with the computed background colour so
   // Android's browser chrome matches the page background.

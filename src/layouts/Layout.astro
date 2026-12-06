@@ -42,11 +42,8 @@ const rssHref = getRelativeLocaleUrl(
     <link
       id="favicon"
       rel="icon"
-      type="image/png"
-      href={getAssetPath("favicon-light.png")}
-      data-light={getAssetPath("favicon-light.png")}
-      data-dark={getAssetPath("favicon-dark.png")}
-      sizes="32x32"
+      type="image/x-icon"
+      href={getAssetPath("diana_blanca.ico")}
       transition:persist="favicon"
     />
     <link
@@ -61,12 +58,11 @@ const rssHref = getRelativeLocaleUrl(
 
     <!-- Font -->
     <Font
-      cssVariable="--font-google-sans-code"
-      preload={[{ subset: "latin", weight: 400, style: "normal" }]}
-    />
-    <Font
-      cssVariable="--font-mplus"
-      preload={[{ subset: "latin", weight: 400, style: "normal" }]}
+      cssVariable="--font-firge"
+      preload={[
+        { weight: 400, style: "normal" },
+        { weight: 700, style: "normal" },
+      ]}
     />
 
     <!-- Primary meta -->
@@ -134,11 +130,9 @@ const rssHref = getRelativeLocaleUrl(
         root?.setAttribute("data-theme", theme);
         root?.classList.toggle("dark", theme === "dark");
         const variant = theme === "dark" ? "dark" : "light";
-        for (const id of ["favicon", "apple-touch-icon"]) {
-          const link = document.getElementById(id);
-          if (link?.dataset[variant]) {
-            link.href = link.dataset[variant];
-          }
+        const appleIcon = document.getElementById("apple-touch-icon");
+        if (appleIcon?.dataset[variant]) {
+          appleIcon.href = appleIcon.dataset[variant];
         }
         // Expose value so theme.ts can skip re-detection.
         window.__theme = { value: theme };
