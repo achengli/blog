@@ -34,7 +34,7 @@
   --title: #90c2e7;
   --accent: #d0dde7;
   --accent-border: var(--accent);
-  --accent-foreground: var(--accent);
+  --accent-foreground: var(--background);
   --muted: #343f60;
   --muted-foreground: #afb9ca;
   --border: var(--accent-border);

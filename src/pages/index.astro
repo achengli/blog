@@ -14,6 +14,8 @@ import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
+import dianaBlanca from "@/assets/images/diana_blanca.png";
+import dianaNegra from "@/assets/images/diana_negra.png";
 
 const { socials, posts: postsConfig } = config;
 
@@ -36,10 +38,26 @@ const homePath = getRelativeLocaleUrl(locale, "");
                 class="app-layout"
                 >
                 <section id="hero" class="border-border border-b pt-8 pb-6">
-                    <div class="my-4 flex w-full flex-col items-center gap-4 sm:my-8 sm:flex-row sm:justify-between sm:gap-0">
-                        <h1 class="text-center text-4xl font-bold sm:text-start sm:text-5xl text-title">
-                            La pecera de Yass
+                    <div class="my-4 flex w-full flex-col gap-6 sm:my-8">
+                        <h1 class="text-title text-center text-4xl font-bold sm:text-5xl">
+                            La pecera
                         </h1>
+                        <Image
+                            src={dianaNegra}
+                            alt="Diana"
+                            width={384}
+                            height={384}
+                            loading="eager"
+                            class="mx-auto h-auto w-40 sm:w-48 dark:hidden"
+                        />
+                        <Image
+                            src={dianaBlanca}
+                            alt="Diana"
+                            width={384}
+                            height={384}
+                            loading="eager"
+                            class="mx-auto hidden h-auto w-40 sm:w-48 dark:block"
+                        />
                     </div>
             <p>
             Hola, este es mi blog personal donde publico contenido de tematica variada: filosofía, matemáticas, software y más.

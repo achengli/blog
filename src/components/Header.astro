@@ -1,5 +1,8 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { Image } from "astro:assets";
+import dianaBlanca from "@/assets/images/diana_blanca.png";
+import dianaNegra from "@/assets/images/diana_negra.png";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
@@ -11,7 +14,7 @@ import { stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const { site, features } = config;
+const { features } = config;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
@@ -50,9 +53,23 @@ const isActive = (path: string) => {
     >
       <a
         href={getRelativeLocaleUrl(locale, "")}
-        class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:flex sm:items-center sm:py-0 sm:text-lg sm:leading-none"
+        aria-label="La pecera"
+        class="absolute top-5 flex items-center sm:static sm:top-auto sm:h-full"
       >
-        {site.title}
+        <Image
+          src={dianaNegra}
+          alt=""
+          width={64}
+          height={64}
+          class="size-8 dark:hidden"
+        />
+        <Image
+          src={dianaBlanca}
+          alt=""
+          width={64}
+          height={64}
+          class="hidden size-8 dark:block"
+        />
       </a>
       <nav
         id="nav-menu"
