@@ -3,8 +3,6 @@ title: "Sobre mí"
 description: "¡Hola! Soy Yassin, ingeniero de telecomunicaciones, friki de las matemáticas y filósofo."
 ---
 
-![La pecera de Yassin](@/assets/images/blowfish.png)
-
 ## Sobre mí
 
 ¡Hola! Soy Yassin, ingeniero de telecomunicaciones, friki de las matemáticas y filósofo, y muchas cosas más.
