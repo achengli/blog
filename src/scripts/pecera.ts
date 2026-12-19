@@ -1,6 +1,5 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const DIAMETER = 30;
 const OUTER_RADIUS = DIAMETER / 2;
@@ -28,12 +27,11 @@ function readCssColor(name: string, fallback: string): THREE.Color {
 }
 
 function readThemeColors(): ThemeColors {
-  const accent = readCssColor("--accent", "#073b4c");
   const title = readCssColor("--title", "#0a0908");
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
 
   return {
-    fish: isDark ? title.clone() : accent.clone(),
+    fish: isDark ? title.clone() : new THREE.Color("#000000"),
   };
 }
 
@@ -118,7 +116,7 @@ function swimPosition(time: number, target: THREE.Vector3): THREE.Vector3 {
 
 function applyTheme(
   renderer: THREE.WebGLRenderer,
-  fish: THREE.MeshStandardMaterial
+  fish: THREE.MeshBasicMaterial
 ): void {
   const colors = readThemeColors();
   fish.color.copy(colors.fish);
@@ -143,33 +141,25 @@ export function mountPecera(canvas: HTMLCanvasElement): PeceraHandle {
   camera.position.set(26, 12, 46);
   camera.lookAt(0, 0, 0);
 
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const environment = pmrem.fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = environment.texture;
-  scene.environmentIntensity = 0.28;
-
   const glassMaterial = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
-    roughness: 0.012,
+    roughness: 0.14,
     metalness: 0,
-    transmission: 0.98,
+    transmission: 0.96,
     thickness: WALL,
     ior: 1.5,
     transparent: true,
     opacity: 1,
     attenuationColor: new THREE.Color("#d7e4e6"),
     attenuationDistance: 22,
-    clearcoat: 1,
-    clearcoatRoughness: 0.02,
+    clearcoat: 0.18,
+    clearcoatRoughness: 0.28,
+    envMapIntensity: 0,
     depthWrite: true,
     side: THREE.DoubleSide,
     forceSinglePass: true,
   });
-  const fishMaterial = new THREE.MeshStandardMaterial({
-    roughness: 1,
-    metalness: 0,
-    envMapIntensity: 0,
-  });
+  const fishMaterial = new THREE.MeshBasicMaterial();
 
   applyTheme(renderer, fishMaterial);
 
@@ -186,13 +176,11 @@ export function mountPecera(canvas: HTMLCanvasElement): PeceraHandle {
   fish.position.copy(fishPos);
 
   scene.add(bowl, fish);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.42));
-  const key = new THREE.DirectionalLight(0xffffff, 1.25);
-  key.position.set(18, 24, 16);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 0.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.05);
+  key.position.set(-32, 10, 14);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.4);
-  fill.position.set(-16, 6, -12);
-  scene.add(fill);
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -254,8 +242,6 @@ export function mountPecera(canvas: HTMLCanvasElement): PeceraHandle {
       fish.geometry.dispose();
       glassMaterial.dispose();
       fishMaterial.dispose();
-      environment.dispose();
-      pmrem.dispose();
       renderer.dispose();
       if (active === handle) active = null;
     },
