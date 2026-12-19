@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { Image } from "astro:assets";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import fishLight from "@/assets/images/fish_light.png";
 import fishDark from "@/assets/images/fish_dark.png";
@@ -11,11 +10,10 @@ import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
+import PeceraScene from "@/components/PeceraScene.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
-import dianaBlanca from "@/assets/images/diana_blanca.png";
-import dianaNegra from "@/assets/images/diana_negra.png";
 
 const { socials, posts: postsConfig } = config;
 
@@ -30,104 +28,90 @@ const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
 <Layout>
-    <Header />
-        <main
-                id="main-content"
-                data-layout="index"
-                data-home-path={homePath}
-                class="app-layout"
-                >
-                <section id="hero" class="border-border border-b pt-8 pb-6">
-                    <div class="my-4 flex w-full flex-col gap-6 sm:my-8">
-                        <h1 class="text-title text-center text-4xl font-bold sm:text-5xl">
-                            La pecera
-                        </h1>
-                        <Image
-                            src={dianaNegra}
-                            alt="Diana"
-                            width={384}
-                            height={384}
-                            loading="eager"
-                            class="mx-auto h-auto w-40 sm:w-48 dark:hidden"
-                        />
-                        <Image
-                            src={dianaBlanca}
-                            alt="Diana"
-                            width={384}
-                            height={384}
-                            loading="eager"
-                            class="mx-auto hidden h-auto w-40 sm:w-48 dark:block"
-                        />
-                    </div>
-            <p>
-            Hola, este es mi blog personal donde publico contenido de tematica variada: filosofía, matemáticas, software y más.
-            </p>
+  <Header />
+  <main
+    id="main-content"
+    data-layout="index"
+    data-home-path={homePath}
+    class="app-layout"
+  >
+    <section id="hero" class="border-border border-b pt-8 pb-6">
+      <div class="my-4 flex w-full flex-col gap-6 sm:my-8">
+        <h1 class="text-title text-center text-4xl font-bold sm:text-5xl">
+          La pecera
+        </h1>
+        <PeceraScene />
+      </div>
+      <p>
+        Hola, este es mi blog personal donde publico contenido de tematica
+        variada: filosofía, matemáticas, software y más.
+      </p>
 
-            {
-            socials.length > 0 && (
-            <div class="mt-4 flex max-sm:flex-col sm:items-center">
-                <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-                    {t.home.socialLinks}:
-                </div>
-                <Socials />
+      {
+        socials.length > 0 && (
+          <div class="mt-4 flex max-sm:flex-col sm:items-center">
+            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
+              {t.home.socialLinks}:
             </div>
-            )
-            }
-                </section>
+            <Socials />
+          </div>
+        )
+      }
+    </section>
 
-                {
-                featuredPosts.length > 0 && (
-                <section
-                    id="featured"
-                    class:list={[
-                    "pt-12 pb-6",
-                    { "border-border border-b": recentPosts.length > 0 },
-                    ]}
-                    >
-                    <h2 class="text-center text-2xl font-semibold tracking-wide sm:text-start">
-                        {t.home.featured}
-                    </h2>
-                    <ul>
-                        {featuredPosts.map(data => (
-                        <Card variant="h3" {...data} />
-                        ))}
-                    </ul>
-                </section>
-                )
-                }
+    {
+      featuredPosts.length > 0 && (
+        <section
+          id="featured"
+          class:list={[
+            "pt-12 pb-6",
+            { "border-border border-b": recentPosts.length > 0 },
+          ]}
+        >
+          <h2 class="text-center text-2xl font-semibold tracking-wide sm:text-start">
+            {t.home.featured}
+          </h2>
+          <ul>
+            {featuredPosts.map(data => (
+              <Card variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
-                {
-                recentPosts.length > 0 && (
-                <section id="recent-posts" class="pt-12 pb-6">
-                    <h2 class="text-center text-2xl font-semibold tracking-wide sm:text-start">
-                        {t.home.recentPosts}
-                    </h2>
-                    <ul>
-                        {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-                        <Card variant="h3" {...data} />
-                        ))}
-                    </ul>
-                </section>
-                )
-                }
+    {
+      recentPosts.length > 0 && (
+        <section id="recent-posts" class="pt-12 pb-6">
+          <h2 class="text-center text-2xl font-semibold tracking-wide sm:text-start">
+            {t.home.recentPosts}
+          </h2>
+          <ul>
+            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
+              <Card variant="h3" {...data} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
-                <div class="my-8 text-center">
-                    <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-                        {t.home.allPosts}
-                        <IconArrowRight class="inline-block rtl:-rotate-180" />
-                    </LinkButton>
-                </div>
-        </main>
-        <Footer />
+    <div class="my-8 text-center">
+      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+        {t.home.allPosts}
+        <IconArrowRight class="inline-block rtl:-rotate-180" />
+      </LinkButton>
+    </div>
+  </main>
+  <Footer />
 </Layout>
 
 <script>
-    document.addEventListener("astro:page-load", () => {
-        const indexLayout = (document.querySelector("#main-content") as HTMLElement)
-            ?.dataset;
-        const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-        if (indexLayout?.layout) {
-            sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
-        }
-    });
+  document.addEventListener("astro:page-load", () => {
+    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
+      ?.dataset;
+    const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    if (indexLayout?.layout) {
+      sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
+    }
+  });
 </script>
